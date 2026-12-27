@@ -1,0 +1,143 @@
+Verification of multi
+Local run, 2026-12-27 UTC
+
+The repository's verify.sh was run with prebuilt upstream dependencies,
+a fresh directory for all new modules, one thread, warnings treated as
+errors, and both optional replay stages enabled.
+
+SKIP_UPSTREAM=1 LEAN4LEAN_DIR="$PWD/lean4lean" EXPORT=1 \
+  bash verify.sh "$PWD/ffc"
+
+Lean4Lean source d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436
+The pinned upstream version, axiom reports and selected
+replay messages follow. Temporary paths and per-declaration replay traces
+are omitted. Export hashes identify this run and need not be reproducible
+across builds. Counts include all transitive dependencies of the exports.
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+e3ceb261e812ff45476a98b22f43a03b3da0fcac1ab6f5f35e3df7788057baf8  Alternating.lean
+cf72d428fef1cc375135278aa1e7ec702b6e88a24aa375ad7e6511a63beaa048  Differences.lean
+aabd318ee43a6a20f8ca46ecb0a1f5d09871746f4fba2a54458896946bae9aeb  Crossings.lean
+4991b440804279951de246f6973578e272b60ab4891493cb1c8158b7fe278940  RealCount.lean
+'BinomialPowers.schubr' depends on axioms: [propext, Classical.choice, Quot.sound]
+21eed6db921122743544c8fbc3ad1937fb0f11006b1504e17c14acd04c9b7e76  Homogeneous.lean
+b4147bed7b33a94cca327f5d23f76042124ba63fce68062b66fc7696050f73cf  Jalowy.lean
+'BinomialPowers.shifted_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialPowers.jalowy_kabluchko_marynych' depends on axioms: [propext, Classical.choice, Quot.sound]
+e3d1a27848e0d4b9649409996a847eba10db012e499a8a3c6247278dc465cb2c  Bernstein.lean
+b52227618e62641cc1add136481a54ddb23f45d6696c88385e1b1eb5e1ad2d90  Laplace.lean
+941d399f969a27f415e8e95d40ca512003ba5734b8d5ceb56a3bdf84be46e68c  ExactCount.lean
+'BinomialPowers.negative_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialPowers.fractional_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialPowers.schubr_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+33febbda6d79f28e0dd4131b1b8f15c8371eef03f27d6364e0ed8b015018ae80  Statements.lean
+'BinomialPowers.alternating_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+b107f686aa1846d766d35c46e4ff7ae574c08a8b1130fe6077bef30bc748238d  BinomialBasis.lean
+f536068a2046b1dae59fe4e48eba1abf1a723487ff008e3cb741468ce1bb5cc4  ComplexRoots.lean
+92f1308813243a29a5eacc20843777dd7a458cd020a06bdecdcd458365a1a7ad  Split.lean
+0c9b4e47751964547cabbdde874b591aabb57cbf5f2899d507587e91759cecde  Schur.lean
+4b7785460b7e262bc5e911b4a15cd51a46d945f23f7b54c027a471afa5c542f9  Residue.lean
+8bb2254d51569573ca1be245b81f972d1e1f589521f659d1cd8226fb101d2ff6  Extrema.lean
+49c88ad6653e3e66e83830f67776b89a77fe74044a17427a09d5d476e82d332d  Deform.lean
+2b85ebf35a9cb715589d51d39d7baf326595f95b6f1b033da14cb643cf2c7c4d  Motion.lean
+689341649b6ea2b91c71186fcca62ba035aa3f30f7fdf412e3e8f01f35a35b56  CriticalBound.lean
+74e3e18c6477061de8a4e3c22958f59d6f570b6b4055b9b4de5171333c89e8f8  TurningPoints.lean
+54b3358a0124669eed0fb52fc6f46a5cec19dfb93100dad42d9d80121728e77c  StrictPower.lean
+f6b828a6fba293efbcc4ea2cdba1696c8b92c6a43ea4aadb0e725ad37687d4bd  ClosedCone.lean
+0c461503401ab0ad3ff2bd8850b2992122cfbfdd3157491e535e64e6e44745fa  Approximate.lean
+4a922c5860e942ec841a3fafaecbb6dbbd15a3749c872ebcd7a454f752552c38  Multiplier.lean
+ea1ae14ed798575de591d92c66d54256e954881ffda66e1a40f956d88cb55017  FreeMain.lean
+'FreePower.critical_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreePower.strict_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreePower.positive_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreePower.universal_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean elaboration complete.
+
+replaying Alternating
+replaying Differences
+replaying Crossings
+replaying RealCount
+replaying Homogeneous
+replaying Jalowy
+replaying Bernstein
+replaying Laplace
+replaying ExactCount
+replaying Statements
+replaying BinomialBasis
+replaying ComplexRoots
+replaying Split
+replaying Schur
+replaying Residue
+replaying Extrema
+replaying Deform
+replaying Motion
+replaying CriticalBound
+replaying TurningPoints
+replaying StrictPower
+replaying ClosedCone
+replaying Approximate
+replaying Multiplier
+replaying FreeMain
+acbcb1573597b5b14adcd1c61ac77f7e58dde750de5a684768b426260f1509fb  lean4lean (executable)
+replaying Alternating
+checked 38 declarations
+replaying Differences
+checked 10 declarations
+replaying Crossings
+checked 39 declarations
+replaying RealCount
+checked 14 declarations
+replaying Homogeneous
+checked 25 declarations
+replaying Jalowy
+checked 18 declarations
+replaying Bernstein
+checked 15 declarations
+replaying Laplace
+checked 12 declarations
+replaying ExactCount
+checked 18 declarations
+replaying Statements
+checked 9 declarations
+replaying BinomialBasis
+checked 43 declarations
+replaying ComplexRoots
+checked 19 declarations
+replaying Split
+checked 19 declarations
+replaying Schur
+checked 12 declarations
+replaying Residue
+checked 8 declarations
+replaying Extrema
+checked 7 declarations
+replaying Deform
+checked 24 declarations
+replaying Motion
+checked 33 declarations
+replaying CriticalBound
+checked 6 declarations
+replaying TurningPoints
+checked 25 declarations
+replaying StrictPower
+checked 6 declarations
+replaying ClosedCone
+checked 8 declarations
+replaying Approximate
+checked 18 declarations
+replaying Multiplier
+checked 15 declarations
+replaying FreeMain
+checked 8 declarations
+Exporting BinomialPowers.J_sum BinomialPowers.shifted_powers BinomialPowers.jalowy_kabluchko_marynych BinomialPowers.int_splits BinomialPowers.negative_count BinomialPowers.fractional_count BinomialPowers.realCount_deficit BinomialPowers.schubr_iff BinomialPowers.alternating_binomial FreePower.diagEval_ne FreePower.PathTest.sign FreePower.strict_power FreePower.integer_power FreePower.transform_splits FreePower.positive_exponents FreePower.universal_exponents FreePower.critical_exponent
+  6298802 339941482 hh.ndjson
+90c8f6cc3898d03c950f37d129ef19e2b5fdadaf822d2c17eeeac45ad6d67d3f  hh.ndjson
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+Lean default kernel accepts the solution
+nanoda_bin 0.4.17
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 52300 declarations with no errors
+Full proof closure accepted by both checkers.

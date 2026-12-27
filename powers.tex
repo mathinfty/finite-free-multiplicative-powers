@@ -1,0 +1,1280 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\argm}{\operatorname{arg}}
+\newcommand{\sect}{\mathcal S}
+\newcommand{\mset}{\mathcal M}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fl}[2]{(#1)_{\underline{#2}}}
+\title{\bfseries Critical exponents for finite multiplier sequences\\
+and multiplicative convolution powers}
+\author{}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In degree $n\ge2$ we characterize all powers preserving nonnegative
+finite multiplier sequences. The exponent set consists of the
+nonnegative integers and the whole interval $[n-2,\infty)$.
+Equivalently, this is the universal positivity range of real finite
+free multiplicative convolution powers. The strictly stronger
+condition of coordinatewise monotonicity has threshold $n-1$.
+We characterize the same range by a sharp sector theorem for
+complex inputs. We also determine the support of the logarithmic
+Jacobian, its sharp norm bounds, the equality cases on the bounding
+rays of a sector, and give a short proof of a known criterion
+for admitting arbitrarily small positive powers. A Lean formalization verifies the universal
+real-rootedness criterion.
+\end{abstract}
+
+\section{Powers and the exponent set}
+Let $n\ge2$, $\lambda=(\lambda_1,\ldots,\lambda_n)\in[0,\infty)^n$
+and $\alpha_k=e_k(\lambda)/\binom nk$, where $e_k$ is elementary
+symmetric and $\alpha_0=1$. Write
+\[
+   p(z)=\prod_{i=1}^n(1+\lambda_i z),\qquad
+   F_t(z)=\sum_{k=0}^n\binom nk\alpha_k^t z^k .
+\]
+We take $0^0=1$ at $t=0$. Negative powers are considered only on
+strictly positive inputs. In the monic convention, the power of
+$\prod_i(x-\lambda_i)$ is $x^nF_t(-1/x)$.
+Indeed, finite free multiplicative convolution multiplies the
+normalized coefficients $\alpha_k$ entry by entry \cite{MSS}. The fixed
+binomial factor in $F_t$ matters. Ordinary coefficientwise powers
+in the monomial basis are a different operation.
+
+\begin{theorem}\label{th:main}
+For $t\ge0$, every such $F_t$ has only negative finite zeros
+if and only if
+\[
+                 t\in\{0,1,2,\ldots\}\cup[n-2,\infty).
+\]
+The same set is obtained if $t$ ranges over $\R$ and all inputs
+are required to be strictly positive.
+If $t>n-2$ and the input coordinates are not all equal, all finite
+zeros are simple. The multiplicity of zero in the monic convention
+for $t>0$ is the number of zero input coordinates.
+\end{theorem}
+
+
+The necessity test is the same in every degree. A single input
+$(n+1,1,\ldots,1)$ excludes all exponents outside the set.
+In the proof of sufficiency we move the input coordinates by a
+common additive shift. The derivative in the spectral variable is
+itself a power in degree $n-1$. The derivative in the shift,
+evaluated at a critical point, has a strict sign determined by
+a Schur--Szeg\H{o} composition. The resulting critical values
+converge monotonically to zero. This determines their signs for
+the whole deformation, even in the presence of repeated input roots.
+
+\begin{corollary}\label{cor:multiplier}
+Let $a_0,\ldots,a_n\ge0$, and fix $t\ge0$. The implication
+\[
+     \sum_{k=0}^n\binom nk a_k z^k\ \text{has only real zeros}
+     \quad\Longrightarrow\quad
+     \sum_{k=0}^n\binom nk a_k^t z^k\ \text{has only real zeros}
+\]
+holds for all such lists precisely at the exponents of
+Theorem~\ref{th:main}. Equivalently, entrywise powering preserves
+all nonnegative multiplier sequences of order $n$ at exactly these
+exponents.
+\end{corollary}
+
+We include the zero polynomial in the closed real-rooted cone.
+An order-$n$ multiplier sequence is a diagonal map on ordinary
+coefficients, acting on all real polynomials of degree at most $n$
+and preserving this cone. The formulation in
+Corollary~\ref{cor:multiplier} allows vanishing coefficients at
+both ends. Section~\ref{sec:support} gives a refinement depending
+on the length of the support.
+
+\subsection*{The second threshold}
+For clarity write $F_{n,t}(z;\lambda)=F_t(z)$ and factor this as
+$\prod_{i=1}^n(1+\mu_i z)$. The $\mu_i$ are the roots of
+the associated monic polynomial, and we call them the output
+parameters. For real nonnegative inputs we list them in increasing
+order with multiplicities whenever they are real and nonnegative.
+We use $\N=\{1,2,\ldots\}$ and consider $t>0$ below.
+A polynomial or holomorphic function on $\HH^l$ will be called
+stable if it never vanishes there, with $\HH=\{z: \im z>0\}$.
+For $\lambda_i\in\HH$, every $\alpha_k$ is nonzero. Indeed it
+is proportional to a derivative at zero of $\prod_i(x+\lambda_i)$,
+whose roots are strictly in the lower half-plane. On this simply
+connected domain we use the logarithm of $\alpha_k$ continued from
+positive real inputs. In particular
+$\log\alpha_k(u,\ldots,u)=k\log u$, with the principal input
+logarithm. More generally for input arguments in any real interval
+of length $<\pi$, a common rotation toward the positive ray followed
+by continuation fixes the argument lift. Increasing every input
+argument by $\gamma$ adds $k\gamma$ to the lifted argument of
+$\alpha_k$. This convention will apply even if $k\gamma$ exceeds
+$2\pi$.
+
+\begin{theorem}\label{th:sector}
+Let $n\ge2$, $t>0$. The following are equivalent.
+\begin{enumerate}
+\item $t\in\mset_n:=\N\cup[n-1,\infty)$.
+\item For every positive input, all output roots are positive,
+and their increasing list is nondecreasing in each input coordinate.
+\item For every interval $[a,b]$ with $t(b-a)<\pi$ and
+$b-a<\pi$, nonzero inputs with arguments in $[a,b]$ give
+nonzero outputs with arguments in $[ta,tb]$, using the lifted
+coefficient convention above.
+\end{enumerate}
+When $t\ge1$, these are also equivalent to stability of
+\begin{equation}\label{eq:joint}
+ \cH_{n,t}(x;w)
+    =\sum_{k=0}^n\binom nk
+      \alpha_k(w_1^{1/t},\ldots,w_n^{1/t})^t x^{n-k}
+       \quad (x,w_1,\ldots,w_n\in\HH)
+\end{equation}
+with principal input roots. For $t\in\mset_n$, the open sector
+$0<\argm\lambda_i<\pi/t$ maps to $0<\argm\mu_j<\pi$.
+Its aperture is sharp with the lower ray fixed. We treat the
+limiting closed sector in Section~5.
+\end{theorem}
+
+The unmodified function
+$\sum_k\binom nk\alpha_k(\lambda)^t x^{n-k}$ is jointly stable
+on the full upper half-planes exactly at $t=1$ among $t>0$.
+Indeed if $t>1$, equal inputs $u$ give $(x+u^t)^n$, which vanishes
+at $x=-u^t\in\HH$ for suitable $u\in\HH$. The same example
+explains the sharp aperture. For $0<t<1$ the obstruction follows
+from necessity below, since full joint stability implies
+coordinate monotonicity. The zero exponent, if admitted, gives the
+trivial stable polynomial $(x+1)^n$ on nonzero inputs.
+
+
+\subsection*{Related results}
+The classical Schur--Szeg\H{o} theorem underlies the integer
+powers and the finite multiplier criterion. We give the precise
+composition statement we need in Section~\ref{sec:strict}.
+We use the multiplicity theorems of Kostov and Shapiro \cite{KS}
+in the form recorded by Fujie \cite{Fu}. Binary preservation of
+coordinate order is due to Arizmendi, Fujie, Perales and Ueda
+\cite[Theorem~4.4(2)]{AFPU}. It gives monotonicity for integer
+powers immediately. Once $F_{n,t-1}$ is real-rooted, it also gives
+the needed derivative signs by holding that factor fixed in
+$F_{n,t}=p\odot_n F_{n,t-1}$ and multiplying the derivative by $t$.
+The log-metric bounds
+below concern the ordered roots of real powers. They follow from
+monotonicity, scaling and conservation of the sum in logarithmic
+coordinates.
+
+There is an instructive one-parameter precedent. Replacing one
+entry of $(1,\ldots,1)$ by $1+n/b$, $b>0$, gives
+$\alpha_k=1+k/b$. The resulting polynomials, up to scaling and
+a sign change of the variable, are those of Sidi and Lubinsky
+\cite{SL}. Their Theorem~2.2 gives $\min(n,\lceil t\rceil)$
+simple roots of $F_t$ in $(-1,0)$ for $t>-1$.
+Hence for $t>n-2$ this special family is already real-rooted by
+conjugate pairing. The remaining integer endpoint is classical.
+Thus the sufficient condition proposed in \cite[Rem.~5.10]{JKM}
+and sharpened in \cite{S1,S2} follows in that family, also at the
+boundary shifts by taking limits and reversing the coefficients.
+Our universal theorem concerns all input lists. For its necessity
+we give a direct obstruction by three forward differences.
+
+Starting in degree four, a reduction to products of positive
+powers of the one-exception family would miss valid inputs.
+Indeed a positive list of the form $C d^k(A+Bk)$ has
+$\Delta^4\log\alpha_j\le0$ wherever defined, by integrating
+$-6B^4/(A+Bx)^4$ over four unit increments. Products, positive
+powers and limits with positive entries preserve this sign. For
+$n=4$ the input $(1,1,2,2)$ instead has
+$\Delta^4\log\alpha_0=\log(13^6/3^{14})>0$.
+More generally take $\lambda_i=1+\epsilon s_i$, with equally
+many signs $+1,-1$ and one additional zero in odd degree.
+Writing $a_j^*=e_j(s)/\binom nj$, expand
+$\alpha_k=\sum_j\binom kj a_j^*\epsilon^j$. The fourth difference
+of the logarithm at zero has leading term
+$(a_4^*-3(a_2^*)^2)\epsilon^4$. The coefficient is
+$6/((n-1)^2(n-3))$ in even degree and $6/(n^2(n-2))$ in odd
+degree, by expanding $(1-z^2)^{\lfloor n/2\rfloor}$.
+
+Ordinary powers of the coefficients in the monomial basis are
+a separate question. They replace $\binom nk\alpha_k$ by
+$\binom nk^t\alpha_k^t$, with the binomial coefficient itself
+raised to the exponent. Even the input $(1+z)^n$ then produces a
+different family. By \cite[Theorem~1.1]{KM} it has only negative
+roots for $t\ge2$. Composing it with the output polynomial of
+Corollary~\ref{cor:multiplier} therefore gives the sufficient bound $t\ge\max(2,n-2)$
+for ordinary powers. We make no claim of sharpness for that
+bound.
+
+
+\section{A strict composition argument}\label{sec:strict}
+For two polynomials of degree at most $m$, put
+\[
+ \left(\sum_{k=0}^m\binom mk g_k z^k\right)\odot_m
+ \left(\sum_{k=0}^m\binom mk q_k z^k\right)
+       =\sum_{k=0}^m\binom mk g_k q_k z^k .
+\]
+We record the needed form of the classical Schur--Szeg\H{o}
+composition theorem, with a short proof of the strict assertion.
+Write $\HH=\{z: \im z>0\}$.
+
+\begin{lemma}\label{lem:strict}
+Let $Q=C\prod_{j=1}^m(1+\gamma_j z)$ with $C>0$, $\gamma_j>0$.
+If a nonzero polynomial $G$ of degree at most $m$ has no zeros
+in $\HH$, the same holds for $G\odot_m Q$. If $G$ is real-rooted
+with real coefficients and the $\gamma_j$ are distinct, then
+$G\odot_m Q$ has no repeated nonzero zero.
+\end{lemma}
+
+\begin{proof}
+The polynomial $\sum_k g_k e_k(w_1,\ldots,w_m)$ is the symmetric
+multiaffine polarization of $G$. It has no zeros on $\HH^m$.
+Indeed one step of polarization replaces a zero-free polynomial
+$g(w)$ of degree at most $l$ by
+$g(w)+(v-w)g'(w)/l$. At $w\in\HH$, the logarithmic derivative
+$h=g'/g$ satisfies
+\[
+     -\im h\ \ge\ (\im w)\sum_{\zeta:\ g(\zeta)=0}|w-\zeta|^{-2}
+                \ \ge\ (\im w)|h|^2/l
+\]
+by Cauchy--Schwarz, counting zeros with multiplicity. A vanishing
+value would require $h\ne0$ and $v=w-l/h$, with $\im v\le0$.
+Iterating this split with $l=m,m-1,\ldots,2$ gives the claimed
+polarization, as is also seen by splitting one repeated argument
+of a symmetric multiaffine polynomial at a time. Substitute
+$w_j=\gamma_j z$ and multiply by $C$.
+
+When $G$ is real, conjugation gives real-rootedness. If $Q$ has
+simple negative roots, a sufficiently small perturbation of any
+one coefficient in either direction leaves these properties intact.
+Choose $j$ with $g_j\ne0$. Then $D(z)=G\odot_m Q$ has the property
+that $D(z)+\epsilon z^j$ is real-rooted for all small real $\epsilon$.
+At a nonzero root $r$ of multiplicity $h\ge2$, substitute
+$z=r+\delta y$ and $\epsilon=\pm\delta^h$, then divide by $\delta^h$.
+As $\delta\downarrow0$ the polynomials converge to
+$c y^h\pm r^j$ with $c\ne0$. For one sign this has a nonreal zero,
+contradicting closure of real-rootedness under nonzero coefficient
+limits of bounded degree, which follows from Rouch\'e's theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, sufficiency and simplicity]
+For the positive integers, repeated composition gives the assertion
+first on positive inputs and then by closure. At zero the polynomial
+is $(1+z)^n$. Constant input $\lambda_i=c$ gives $(1+c^t z)^n$
+for $t>0$. In degree two, the strict inequality
+$\alpha_1^2>\alpha_2$ for unequal inputs settles the claim directly
+for every $t>0$, including the case $\alpha_2=0$.
+
+Suppose $n\ge3$, $t>n-2$ and at least two input coordinates differ.
+Throughout the argument replace $\lambda_i$ by $\lambda_i+b$,
+$b>0$, and write $p,\alpha_k,F=F(b,z)$ for the shifted objects.
+Set $m=n-1$ and
+\[
+   A=p-zp'/n,\qquad B=p'/n,\qquad
+   Q=\sum_{k=0}^m\binom mk\alpha_{k+1}^{\,t-1}z^k .
+\]
+Primes denote $z$ derivatives. The normalized coefficient lists of
+$A,B$ in degree $m$ are respectively $\alpha_k,\alpha_{k+1}$.
+By Rolle, $B$ has $m$ negative roots, with at least two distinct values. Indeed if
+$p'$ were a scalar multiple of $(z-r)^{n-1}$, then $p$ would be
+a multiple of $(z-r)^n$ plus a constant. A nonzero added constant
+would preclude real-rootedness in degree $n\ge3$.
+Apply the induction hypothesis to $B/\alpha_1$ with exponent
+$t-1>m-2$. The resulting polynomial times $\alpha_1^{t-1}$ is
+$Q$, which therefore has simple negative roots. Direct differentiation
+using $\partial_b\alpha_k=k\alpha_{k-1}$ for $1\le k\le n$ gives
+\begin{equation}\label{eq:partials}
+      S:=F_z/n=B\odot_m Q,\qquad
+      R:=A\odot_m Q,\qquad F_b=ntzR .
+\end{equation}
+
+By Lemma~\ref{lem:strict}, $S$ has simple real roots, all negative
+by positivity of its coefficients. For $z\in\HH$ and $h=p'/p$,
+strict Cauchy--Schwarz for the distinct values among
+$(z-\zeta)^{-1}$ at the zeros of $p$ gives
+$-n\im h>(\im z)|h|^2$. Thus
+\[
+                   A/B=n/h-z\quad\text{takes values in }\HH.
+\]
+For every $c$ with $\im c\le0$, $A-cB$ is nonzero and has no
+zeros in $\HH$. Composition with $Q$ gives the same for $R-cS$.
+Consequently $R/S$ maps $\HH$ into $\HH$. Moreover $R$ cannot
+vanish at a root $r$ of $S$. Otherwise the real choice
+$c=R'(r)/S'(r)$ makes $R-cS$ have a multiple root at $r$,
+contradicting the strict assertion of Lemma~\ref{lem:strict}
+applied to $A-cB$. Taking $z=r+iy$ and $y\downarrow0$ now yields
+\begin{equation}\label{eq:residue}
+                     R(r)/S'(r)<0.
+\end{equation}
+
+Let $r_1(b)<\cdots<r_m(b)$ be the roots of $S$.
+They are differentiable on $(0,\infty)$. By \eqref{eq:partials}
+and \eqref{eq:residue},
+\[
+       u_i(b)=F(b,r_i(b)),\qquad
+       u_i'(b)=nt r_i(b)R(r_i(b)),\qquad
+       \sgn u_i'(b)=\sgn S'(r_i(b))=(-1)^{m-i}.
+\]
+As $b\to\infty$, the polynomials $F(b,z/b^t)$ tend coefficientwise
+to $(1+z)^n$, whence $b^t r_i(b)\to-1$ by the same limit for
+the derivatives. Thus $u_i(b)\to0$. Strict monotonicity forces
+$u_i(b)$ to have sign $(-1)^{n-i}$. These alternating signs,
+together with $F(b,0)=1$ and the sign $(-1)^n$ at $-\infty$,
+give $n$ distinct negative roots.
+
+At $b=0$ all finite roots are still negative by closure and the
+constant coefficient. A finite multiple root would be a zero of
+$F_z(0,\cdot)$. By convergence of the derivatives, along a sequence
+$b\downarrow0$ one of the $r_i(b)$ would converge to this root,
+with $i$ fixed after passage to a subsequence. This contradicts
+$|u_i(b)|\ge |u_i(1)|>0$ for $0<b\le1$. Finally the degree at
+$b=0$ equals the number of positive input coordinates for $t>0$,
+giving the claimed multiplicity after reversal.
+\end{proof}
+
+\section{A single test and shorter support}\label{sec:support}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, necessity]
+Take $\lambda=(1+n/b,1,\ldots,1)$ for any $b>0$. This gives
+$\alpha_k=1+k/b$. Suppose $t$ is outside the proposed exponent set,
+and put $m=\max(0,\lceil t\rceil)$, so $m+2\le n$.
+Write $f(y)=y^t$, $\Delta f(y)=f(y+1)-f(y)$ and $d_j=\Delta^j f(b)$.
+For each $j\ge m$, we have $j>t$ and
+\begin{equation}\label{eq:three}
+ d_j=\frac{(-1)^j}{\Gamma(-t)}
+       \int_0^\infty e^{-bs}(1-e^{-s})^j s^{-t-1}\,ds .
+\end{equation}
+Indeed integrate $f^{(j)}(b+u_1+\cdots+u_j)$ over the unit cube
+and insert the gamma integral for the power $t-j$.
+This also covers $j=0$ for $t<0$.
+The first three such differences satisfy
+\[
+                          d_{m+1}^2<d_m d_{m+2}
+\]
+by strict Cauchy--Schwarz, since $1-e^{-s}$ is nonconstant.
+
+On the other hand, if $F_t$ is real-rooted, so is
+\[
+        B(u)=(1-u)^n b^t F_t\big(u/(1-u)\big)
+             =\sum_{j=0}^n\binom nj d_j u^j.
+\]
+The last equality is binomial inversion. Applying Newton's
+inequality to $B^{(m)}$ at zero gives the opposite weak inequality.
+Explicitly, $B^{(m)}$ has degree $n-m$ and nonzero constant
+coefficient by \eqref{eq:three}. Its normalized first three
+coefficients, after division by $\fl nm$, are
+$d_m,d_{m+1},d_{m+2}$. The inequality is just nonnegativity of
+the variance of the real factor parameters. This contradiction
+works already at $b=1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:multiplier}]
+A nonzero real-rooted polynomial of degree at most $n$ with
+nonnegative coefficients is a limit of positive multiples of
+$\prod_{i=1}^n(1+\lambda_i z)$ with $\lambda_i>0$. Use factors
+$\epsilon+z$ at zeros at zero and $1+\epsilon z$ at missing
+degrees. For $t>0$ the implication follows by coefficientwise
+continuity and Theorem~\ref{th:main}. The zero list and $t=0$
+are immediate. For the multiplier assertion, apply a diagonal
+map first to $(1+z)^n$ to see necessity. Conversely the same
+approximation and Lemma~\ref{lem:strict} give sufficiency on every
+real-rooted input of degree at most $n$, since the diagonal action
+is composition with the binomial polynomial of the multiplier.
+\end{proof}
+
+\begin{proposition}\label{prop:sparse}
+Suppose the nonzero coefficients in Corollary~\ref{cor:multiplier}
+have indices $j,\ldots,j+r$ with $2\le r<n$. For $t>0$ it suffices
+that $t\in\N\cup[r-1,\infty)$. If $t>r-1$ all nonzero roots are
+simple. The stated exponent set is necessary already for $n=r+1$
+and $j=1$. For $r\le1$ every positive exponent works.
+\end{proposition}
+\begin{proof}
+After a positive rescaling the input is
+$z^j\sum_{k=0}^r\binom rk \beta_k z^k$ with $\beta_0=1$
+and all nonzero roots negative. On removing the same monomial,
+the output in degree $r$ has normalized coefficients
+\[
+   \beta_k^t
+   \left(\frac{\binom rk}{\binom n{j+k}}\right)^{t-1},\qquad
+   \frac{\binom rk}{\binom n{j+k}}
+      =\frac{r!}{n!}\prod_{h=1}^{j}(k+h)
+                     \prod_{h=1}^{n-j-r}(r-k+h).
+\]
+For the stated exponents the first factor is admissible in degree
+$r$ and each of the remaining powered linear factors is a shifted
+power at exponent $t-1$, possibly reversed. Apply
+Theorem~\ref{th:main} and Lemma~\ref{lem:strict}. When $t>r-1$
+at least one shifted power occurs and it has simple roots.
+For $n=r+1$, $j=1$, choose $\beta_k=1$ throughout. This reduces
+the test exactly to $(k+1)^{t-1}$ up to a common factor, so the
+same necessity argument proves sharpness. The low-degree assertion
+is immediate.
+\end{proof}
+
+
+
+\section{Order and sector stability}\label{sec:order}
+
+We give the proof of Theorem~\ref{th:sector}. Two facts about
+polarization will be useful. For a polynomial
+$G(z)=\sum_{k=0}^m\binom mk g_k z^k$, write
+$\Pol_m G(y)=\sum_k g_k e_k(y)$. The proof of
+Lemma~\ref{lem:strict} and an affine change of variable show that
+if $G$ is zero-free in an open half-plane, its polarization is
+nonvanishing on the product of copies of that half-plane.
+Next, if two degree-$n$ polynomials with constant coefficient one
+have factors $1+\mu_i z$ and $1+\nu_j z$, respectively, their
+Schur--Szeg\H{o} composition has factor arguments in $[0,\gamma+\delta]$ if the two factor lists
+have arguments in $[0,\gamma]$ and $[0,\delta]$, with
+$\gamma+\delta<\pi$. To see this, at $z=-1/\xi$ the composition
+is the polarization of the first polynomial evaluated at
+$-\nu_j/\xi$. If $\argm\xi$ lies outside $[0,\gamma+\delta]$
+modulo $2\pi$, the argument intervals of these points and of the
+zeros $-1/\mu_i$ are disjoint closed arcs of lengths $\delta$ and
+$\gamma$ on the circle. There is an open half-plane through zero
+containing the first arc and missing the second. Indeed one can
+choose a semicircle containing the first arc by putting its two
+endpoints in the two gaps, since both arcs have length less than
+$\pi$. Polarization proves the assertion. Rotations give the
+corresponding result for intervals with arbitrary origins.
+In particular this proves part 3 of Theorem~\ref{th:sector} for
+positive integer $t$.
+The two-factor sector inclusion also follows by intersecting
+rotated half-plane estimates in Wagner
+\cite[Propositions 2.3 and 2.4(a)]{Wa}.
+
+Part 3 implies part 2. It gives positivity by using the singleton
+interval at zero. At a simple output root, vary one input
+$\lambda_i$ to $\lambda_i+i\ep$ with $\ep>0$ small. The output
+root stays in the closed upper half-plane by part 3. Its derivative
+at the real input is consequently nonnegative. For distinct real
+positive inputs all output roots are simple in the universal
+real-rooted range. For $t>n-2$ this follows from Theorem~\ref{th:main},
+and for integers it follows from the multiplicity rule given below.
+Fix all other inputs to distinct values, apply the derivative test
+between the finitely many possible collisions of the inputs, and pass
+by continuity to arbitrary positive inputs. The same argument
+gives part 2 from stability in \eqref{eq:joint}, or from unmodified
+full joint stability, by taking boundary values of the other inputs.
+Indeed no zero in the spectral variable can enter $\HH$ in that
+limit because the polynomial is monic. On the positive inputs the
+roots are then real by conjugation and positive by coefficient signs
+in $F_{n,t}$. The input power map on the positive ray is increasing.
+
+To see that part 2 implies part 1, after the real-root theorem
+there remains only $n-2<t<n-1$. Take
+$\lambda=(1+n/b,1,\ldots,1)$ with $b>0$ and compare with the
+all-ones input. For $f(y)=y^t$ and the forward difference $\Delta$,
+\[
+       (-1)^n F_{n,t}(-1;\lambda)=b^{-t}\Delta^n f(b)<0.
+\]
+Indeed the difference is the integral of $f^{(n)}$ over the
+translated unit cube, and $t(t-1)\cdots(t-n+1)<0$. But the left
+side would be nonnegative if every output coordinate were at least
+one. Finally, part 3 implies stability in \eqref{eq:joint} since
+the principal input roots have arguments strictly between zero and
+$\pi/t$, putting the output factors in $\HH$.
+
+\subsection{The sector theorem at noninteger exponents}\label{sec:noninteger}
+\begin{proof}[Proof of part 3 from part 1 in Theorem~\ref{th:sector}]
+We induct on $n$ for nonintegral $t>n-1$. The case $n=1$
+is immediate for all $t>0$ when both aperture conditions hold.
+In the induction with $n=2$ the lower exponent $t-1$ may be
+less than one, but the required lower aperture is still $<\pi$.
+
+For $0\le h<\pi/t$ write
+$\sect_h=\{r e^{i\theta}: r>0,\ 0\le\theta\le h\}$.
+We first prove
+\begin{equation}\label{eq:one}
+            F_{n,t}(1;\lambda)\ne0\qquad(\lambda_i\in\sect_h).
+\end{equation}
+It is essential to include limiting zero and infinite coordinates in
+the minimum-angle argument. For this purpose write
+\[
+ p(z)=\prod_{i=1}^n(c_i+d_i z)=\sum_{k=0}^n\binom nk a_k z^k,
+ \quad c_i\ge0,\quad |d_i|+c_i=1,\quad
+ d_i=|d_i|e^{i\theta_i},\quad 0\le\theta_i\le h.
+\]
+The function to be tested is $\sum_k\binom nk a_k^t$.
+For $k<n$, every nonzero summand of $a_k$ has argument in
+$[0,kh]$ of length $<\pi$, so the powers are unambiguous and
+continuous even when a coefficient vanishes, using $0^t=0$.
+For $k=n$, use the sum of the input arguments for the product.
+This gives a compact continuous model extending \eqref{eq:one}
+after multiplication by a positive scalar.
+
+Suppose there is a zero for some $h_0<\pi/t$. By compactness
+there is a smallest $h\in[0,h_0]$ for which a zero occurs,
+and $h>0$
+since at zero angle all terms are nonnegative with a positive term.
+Remove the $j$ infinite coordinates ($c_i=0$), the $l$ zero
+coordinates ($d_i=0$), and a nonvanishing overall scalar.
+Relabel the remaining $r=n-j-l$ variables as
+$\lambda_i=d_i/c_i$. At least one remains, since otherwise there
+is only a single nonzero term. Thus our minimizing zero has
+\begin{equation}\label{eq:bad}
+ \begin{split}
+  p(z)&=z^j\prod_{i=1}^r(1+\lambda_i z)
+            =\sum_{k=0}^n\binom nk a_k z^k,\qquad
+     a_{j+v}=e_v(\lambda)/\binom n{j+v},\\
+  \cF(\lambda)&=\sum_{v=0}^r\binom n{j+v}a_{j+v}^t=0.
+ \end{split}
+\end{equation}
+Dropping the common scalar is legitimate with the lifted arguments,
+since all contributing products at a given degree carry the same
+phases from the infinite coordinates. Conversely any zero on this
+face lifts to the compact model by adjoining the same zero and
+infinite coordinates, taking the infinite phases equal to zero,
+and normalizing each live factor by a positive scalar. We may
+thus vary the live parameters alone to test minimality.
+If the live variables all
+have the same argument $\theta$, this is impossible. Indeed the
+positive real magnitudes give a real-rooted polynomial with no
+nonzero roots except negative ones by Corollary~\ref{cor:multiplier}. Evaluation
+at $z=e^{it\theta}$ is nonzero because $th<\pi$.
+
+\paragraph{Nonvanishing of coordinate derivatives.}
+Fix the parameters of \eqref{eq:bad} and consider
+\[
+       B(z)=p'(z)/n=\sum_{k=0}^{n-1}\binom{n-1}k a_{k+1}z^k,
+       \qquad Q(z)=\sum_{k=0}^{n-1}\binom{n-1}k a_{k+1}^{\,t-1}z^k.
+\]
+Every nonzero root of $B$ lies in the sector with arguments
+$[\pi-h,\pi]$, by Gauss--Lucas and convexity. Its nonzero
+factor parameters therefore lie in $\sect_h$. The induction
+hypothesis in degree $n-1$ at exponent $t-1$ gives that every
+nonzero root of $Q$ lies in the sector with arguments
+\begin{equation}\label{eq:sectorQ}
+                   [\pi-(t-1)h,\pi].
+\end{equation}
+Here is a justification of this use of induction at the boundary.
+Approximate the compact input by finite nonzero inputs in the same
+sector, so $B$ is approximated by polynomials of full degree with
+nonzero constant term. Divide each by its constant term to use
+the induction hypothesis and multiply back by the corresponding
+power. The logarithms of the normalized coefficients agree with
+the lifted logarithms of the original coefficients minus that of
+the constant term. They agree first at positive real inputs and
+then by continuity as the input phases are turned on. The argument
+lifts for the symmetric functions of the derivative roots are
+continuous even through collisions, by the symmetric definition,
+and $(n-1)h<\pi$. The coefficient limits are the displayed $Q$,
+which is nonzero since $p$ is nonconstant. This proves
+\eqref{eq:sectorQ} by continuity of finite nonzero roots.
+
+The polynomial
+\[
+              W(z)=\sum_{v=0}^{r-1}\binom{r-1}v a_{j+1+v}^{\,t-1}z^v
+\]
+has all its roots in the same sector. In fact take $j$ derivatives
+of $Q$ with the usual leading normalization for ambient degree
+$n-1$, then reverse in ambient degree $n-1-j$, differentiate
+$l$ times with the corresponding normalization and reverse back
+in degree $r-1$. This gives exactly $W$. Gauss--Lucas applies
+also in the reflected sector after reversal, with any zeros at
+zero included. Both endpoint coefficients of $W$ are nonzero.
+Choose an open half-plane through zero with angles $(\eta-\pi,\eta)$,
+where $h<\eta<\pi-(t-1)h$. It contains $\sect_h$ and no zeros
+of $W$. Polarization now gives
+\begin{equation}\label{eq:V}
+ V(y_1,\ldots,y_{r-1})=
+            \sum_{v=0}^{r-1}a_{j+1+v}^{\,t-1} e_v(y)
+            \ne0\qquad(y_i\in\sect_h).
+\end{equation}
+We keep the coefficients of this polynomial fixed at the
+minimizing tuple, even when varying its arguments. In particular
+\[
+       D_i:=\lambda_i\partial_{\lambda_i}\cF
+               =t\lambda_i V(\lambda_{\ne i})\ne0.
+\]
+
+\paragraph{Exclusion of the first zero.}
+No two of the nonzero complex numbers $D_i$ can point in
+opposite directions. Indeed for $i\ne k$ write
+\[
+       D_i=t\lambda_i(U+\lambda_k V_1),\qquad
+       D_k=t\lambda_k(U+\lambda_i V_1)
+\]
+using symmetry and multiaffinity in \eqref{eq:V}. If
+$uD_i+vD_k=0$ with $u,v>0$, this would yield
+\[
+          U+\lambda_* V_1=0,\qquad
+         \lambda_*=\frac{u+v}{u/\lambda_k+v/\lambda_i}
+                         \in\sect_h ,
+\]
+contrary to \eqref{eq:V}. Membership follows from convexity
+of the reflected sector after taking reciprocals.
+
+If a live coordinate has argument strictly between $0$ and $h$,
+decrease all upper-boundary arguments by $\ep$ and use that one
+interior complex coordinate to restore $\cF=0$ by the implicit
+function theorem, since $D_i\ne0$. For small $\ep>0$ this yields
+a smaller angle, a contradiction. All live arguments therefore
+belong to $\{0,h\}$, and both occur by the common-angle case.
+If two of the $D_i$ are linearly independent over $\R$, decrease
+all upper-boundary arguments by $\ep$ and adjust the two
+corresponding log moduli to restore the zero, by the real implicit
+function theorem. The two derivatives with respect to log moduli
+are exactly the two independent $D_i$. This is again impossible.
+Hence the $D_i$ are collinear and, by the preceding paragraph,
+all point in the same direction. Choose a lower-boundary
+coordinate $i$. Decrease all upper-boundary arguments by $\ep$
+and restore $\cF=0$ by adjusting $\log\lambda_i$ as a complex
+variable. At $\ep=0$ its derivative is
+\[
+           i\,\frac{\sum_{k: \argm\lambda_k=h}D_k}{D_i},
+\]
+where the factor $i$ in front denotes the imaginary unit.
+This has strictly positive imaginary part. For small $\ep>0$
+the adjusted argument is strictly between zero and $h-\ep$.
+This final contradiction proves \eqref{eq:one}.
+
+\paragraph{From a single evaluation to the sector.}
+If all input arguments lie in $(0,\pi/t)$ then $F_{n,t}$ has
+no positive real zero by common positive scaling and
+\eqref{eq:one}. A negative real zero is also impossible, by
+applying the same argument after conjugation and multiplication
+of each input by $e^{i\pi/t}$. Indeed this replaces the $k$-th
+powered coefficient by $(-1)^k$ times its conjugate. Connect
+the input to equal arguments in $(0,\pi/t)$ by a path in the
+same open sector. No output factor parameter can cross the
+real axis or zero, and at equal arguments all are in the upper
+half-plane. They therefore remain there.
+
+Finally, given arguments in $[0,h]$, rotate them by every
+$\gamma\in(0,\pi/t-h)$. The output factors are rotated by
+$t\gamma$ and must always lie in the upper half-plane. This
+forces their original arguments to lie in $[0,th]$.
+A common rotation proves the assertion for arbitrary $[a,b]$.
+\end{proof}
+
+\section{Critical multiplicities and strict coordinate derivatives}
+
+We use the following classical multiplicity rule for Schur--Szeg\H{o}
+composition \cite[Propositions~3.1 and 3.5]{Fu}, due to
+Kostov and Shapiro \cite{KS}. If parameters $\lambda,\nu>0$ have multiplicities
+$L,M$ in two degree-$d$ inputs with nonnegative factor parameters
+and $L+M>d$, then $\lambda\nu$ has multiplicity $L+M-d$ in the
+composition. Every multiple strictly positive output arises this way.
+
+\begin{proposition}\label{prop:mult}
+For integer $k\ge1$ let $m_\lambda$ denote the multiplicity of a
+positive input value $\lambda$ and put
+$D_k(\lambda)=n-k(n-m_\lambda)$.
+When $D_k(\lambda)>0$ the output parameter $\lambda^k$ has exactly
+that multiplicity. All other strictly positive outputs are simple.
+The zero multiplicity in the monic convention, for every $t>0$,
+equals the number of zero inputs.
+\end{proposition}
+\begin{proof}
+Iterating the multiplicity rule shows that a positive multiple
+output must arise from a product of $k$ input parameters whose
+multiplicities sum to at least $(k-1)n+2$. Two distinct input values
+have multiplicities summing to at most $n$, so all selected values
+coincide. Conversely $D_k(\lambda)>0$ implies $D_j(\lambda)>0$
+at every step $1\le j\le k$, and the exact multiplicity follows
+by iteration. Zero multiplicity is immediate from the degree of
+$F_{n,t}$.
+\end{proof}
+
+In particular, at the real-root threshold $t=n-2$ for $n\ge3$,
+a nonconstant nonnegative input has a repeated strictly positive
+output exactly when a positive value $\lambda$ occurs $n-1$ times.
+Then the multiplicity is two at $\lambda^{n-2}$. In degree two
+the endpoint $t=0$ gives the constant output list of ones. At the
+monotonicity threshold $t=n-1$ all strictly positive outputs are
+simple for nonconstant input.
+
+\begin{lemma}[Boundary polarization]\label{lem:boundary}
+ Suppose $G$ has degree
+$m$, all roots in the closed upper half-plane and at least one
+strictly above the real line. If $y_1,\ldots,y_m$ lie in the
+closed lower half-plane, $\Pol_m G(y)$ can vanish only if a real
+root $\zeta$ of $G$ has multiplicity plus its number of occurrences
+among the $y_i$ strictly larger than $m$.
+\end{lemma}
+\begin{proof}
+Insert $y_1$ by the splitting step of Lemma~\ref{lem:strict}.
+The polynomial
+$G_1(w)=G(w)+(y_1-w)G'(w)/m$ has degree exactly $m-1$ since
+$y_1$ differs from the mean of the roots, and its roots lie
+in the closed upper half-plane by polarization and closure.
+At real $w$ outside the zeros of $G$, $\im(G'/G)>0$, so
+$G_1(w)$ cannot vanish. Each real root of multiplicity $p$ in $G$
+retains multiplicity $p$ when it equals $y_1$, and otherwise
+retains $p-1$. This proves the claim by induction provided $G_1$
+has a strictly nonreal root. If it does not, then $G$ had exactly
+one strictly nonreal root and all its other roots equal $y_1$,
+by counting the remaining real roots. The claim follows directly
+from the resulting pure power. The degree-one case is immediate.
+\end{proof}
+
+For two lists of distinct positive parameters, Eriksson states
+nonnegativity and double stochasticity of the binary logarithmic
+Jacobians in \cite[Theorem~3.1]{Er1}, and strict positivity in
+\cite[Theorem~1.5(i)]{Er2}. We allow repeated inputs and work at
+one simple output at a time.
+
+\begin{proposition}[Binary sensitivity]\label{prop:binary}
+Let $p$ and $Q$ have strictly positive factor parameters,
+with $Q$ fixed. For any simple output parameter $\mu$ of
+$p\odot_n Q$, the derivatives
+$\partial_{\log\lambda_i}\log\mu$ in the first input are
+strictly positive except when $\mu=\gamma\nu$ is generated by
+values of multiplicity $L$ in $p$ and $M$ in $Q$ with $L+M=n+1$.
+In that case they equal $1/L$ on the block of $\gamma$ and
+zero elsewhere.
+\end{proposition}
+\begin{proof}
+Monotonicity of the binary convolution
+\cite[Theorem~4.4(2)]{AFPU} gives nonnegative derivatives. Suppose
+the derivative in $\lambda_i$ vanishes. Set $r=-1/\mu$ and write
+$Q(z)=\prod_j(1+\nu_j z)$. At $z=r$ we have
+\[
+      (p\odot_n Q)(r)=\Pol_n p(r\nu_1,\ldots,r\nu_n)=0 .
+\]
+This expression is affine in $\lambda_i$, and its derivative is zero
+by implicit differentiation at the simple root. Replace $\lambda_i$
+by any number in $\HH$. The equality persists, and now $p$ has
+one root in $\HH$ and the others on the real line. By
+Lemma~\ref{lem:boundary}, some unaltered value $\gamma$ of
+multiplicity $L'$ among the remaining $n-1$ input coordinates and
+some $\nu$ of multiplicity $M$ in $Q$ satisfy
+$\gamma\nu=\mu$ and $L'+M\ge n+1$. Returning to the original
+input, the multiplicity rule and simplicity force $L=L'$ and
+$L+M=n+1$. In particular $\lambda_i\ne\gamma$.
+Conversely that product persists unchanged as every coordinate
+outside the block is varied slightly, by the multiplicity rule.
+The log derivatives on the block are equal and sum to one by
+homogeneity.
+\end{proof}
+
+\begin{theorem}\label{th:der}
+Let $\lambda_i>0$, $t\in\mset_n$, and let $\mu$ be a simple
+output parameter. The derivatives
+\[
+             H_i=\frac{\partial\log\mu}{\partial\log\lambda_i}
+\]
+are all strictly positive, with precisely the following exception.
+If $t=k\in\N$ and $\mu=\lambda^k$ with $D_k(\lambda)=1$, they are
+$k/m_\lambda$ on the coordinates equal to $\lambda$ and zero on
+the others. In particular for $t>n-1$ they are strictly positive
+on every simple output. At $t=n-1$ and $n\ge3$, the only possible
+failure of strict positivity for a nonconstant positive input is
+a block of $n-1$ equal coordinates. The output $\lambda^{n-1}$
+then has derivative zero in the exceptional coordinate.
+\end{theorem}
+
+\begin{proof}
+The case $t=1$ is immediate, and a constant input has no simple
+output. Otherwise, let $Q=F_{n,t-1}$. This has degree $n$ and
+negative roots by Theorem~\ref{th:main}. Since $F_{n,t}=p\odot_n Q$,
+differentiating its normalized coefficients gives
+\[
+    \partial_{\lambda_i} F_{n,t}
+                  =t\,(\partial_{\lambda_i}p)\odot_n Q .
+\]
+The derivative at a simple output parameter is thus $t$ times
+the one calculated with $Q$ fixed. By Proposition~\ref{prop:binary}
+any zero derivative requires
+$\mu=\gamma\nu$, $L+M=n+1$, $\lambda_i\ne\gamma$.
+Here $M\ge2$. For $t>n-1$, simplicity of $Q$ excludes this.
+For $t=k\in\N$, $k\ge2$,
+Proposition~\ref{prop:mult} gives $\nu=\xi^{k-1}$ with
+$M=n-(k-1)(n-m_\xi)$. Thus
+$L=(k-1)(n-m_\xi)+1$, forcing $\xi=\gamma$ since otherwise
+$L\le n-m_\xi$. Consequently $D_k(\gamma)=1$.
+Conversely, such a root persists unchanged when any coordinate
+outside the block of $\gamma$ is varied slightly. The remaining
+derivatives are equal by symmetry and sum to $k$ by homogeneity.
+This proves all assertions.
+\end{proof}
+
+\subsection*{Sharp distances in logarithmic coordinates}
+
+\begin{proposition}\label{prop:order}
+Let $M_t$ be the increasing output vector on positive inputs.
+For $t>0$ in $\mset_n$, all $1\le q\le\infty$ and positive
+$\lambda,\eta$,
+\[
+  \|\log M_t(\lambda)-\log M_t(\eta)\|_q
+        \le t\,\|\log\lambda-\log\eta\|_q ,
+\]
+with optimal constant. Logarithms act coordinate by coordinate.
+\end{proposition}
+\begin{proof}
+Let $L(u)=\log M_t(\exp u)$ and $\mathbf1=(1,\ldots,1)$.
+The coefficient of $z^n$ and homogeneity give
+$\sum L_i(u)=t\sum u_i$ and
+$L(u+h\mathbf1)=L(u)+th\mathbf1$. By the proved monotonicity,
+with maximum taken coordinatewise, for every real $h$,
+\[
+ \sum_i(L_i(u)-L_i(v)-th)_+
+    \le\sum_i\big[L_i(\max(u,v+h\mathbf1))-L_i(v+h\mathbf1)\big]
+    =t\sum_i(u_i-v_i-h)_+.
+\]
+Thus the normalized difference $(L(u)-L(v))/t$ is majorized by
+$u-v$. This is the order and mass argument of Crandall and
+Tartar \cite{CT}. For a direct norm proof, take $h\ge0$ and
+add the same inequality with $u,v$ interchanged.
+This proves the $q=1$ claim at $h=0$ and the $q=\infty$ claim at
+$h=\|u-v\|_\infty$. For $1<q<\infty$ integrate against
+$h^{q-2}\dd h$, using
+$\int_0^\infty (s-h)_+h^{q-2}\dd h=s^q/[q(q-1)]$ for $s\ge0$.
+Translations give equality.
+\end{proof}
+
+\begin{proposition}\label{prop:strictnorm}
+Let $t\in\mset_n$, $t>1$, and take nonproportional positive
+inputs $a,b$. Set $d=\log b-\log a$. The norm inequality in
+Proposition~\ref{prop:order} is strict for $1<q<\infty$.
+For $q=1$ it is strict exactly when $d$ has entries of both signs.
+
+For $q=\infty$ it is strict unless all the following conditions
+hold, in which case it is an equality.
+\begin{enumerate}
+\item $t=k$ is an integer and there is a block $I$ of indices with
+the same pair $(a_i,b_i)$, of size $m$ with $D=n-k(n-m)>0$.
+Take the full block of indices with this pair.
+\item $|d_i|=\|d\|_\infty$ for $i\in I$.
+\item Along $x(s)=\log a+sd$, let $h(s)$ be the number of
+coordinates strictly below that block. Then
+\[
+              k\big(\max h(s)-\min h(s)\big)<D,
+\]
+where the extrema omit the finitely many crossings between
+nonidentical coordinate lines, and use $0<s<1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The segment map $s\mapsto t^{-1}\log M_t(\exp x(s))$ is
+Lipschitz by Proposition~\ref{prop:order}. Away from crossings
+its derivative is $J(s)d$ for a doubly stochastic matrix $J(s)$
+as follows. For simple output roots take the rows in
+Theorem~\ref{th:der} divided by $t$. If $t$ is nonintegral, these
+are all strictly positive. For $t=k\ge2$ integral, a persistent
+block as in part 1 is unique when it exists, since $m>n/2$.
+By Proposition~\ref{prop:mult} each of its $D$ forced outputs
+has derivative represented by $\mathbf1_I/m$, including when
+$D=1$. All other rows are strictly positive. There is always
+such a row since $m<n$.
+
+All rows sum to one. The column sums are also one by differentiating
+the log product identity. In the presence of a multiple forced root
+one differentiates in each outside coordinate and in the direction
+$\mathbf1_I$, which preserve the forced block locally. The columns
+in $I$ coincide by symmetry, proving the individual column sums.
+This uses only derivatives along the indicated directions.
+
+Integrate $J(s)$ over the segment. The result is doubly stochastic
+with at least one strictly positive row. Jensen's inequality is
+strict in that row for $|\cdot|^q$ when $1<q<\infty$, and for
+$|\cdot|$ exactly when both signs occur. In the sup norm a row can
+attain the maximum absolute value only by being a forced row
+throughout every crossing-free interval, with $|d_i|=\|d\|_\infty$
+on $I$. Such a row suffices, since $d$ is constant on the block.
+By iterating the location rule \cite[Proposition~3.4]{Fu},
+the forced ranks on each interval run from $kh(s)+1$ through
+$kh(s)+D$. These rank intervals have a common element precisely
+under condition 3.
+\end{proof}
+
+\begin{corollary}[Sharp angular equality]\label{cor:equality}
+In part 3 of Theorem~\ref{th:sector}, suppose $a<b$ and both
+extreme input arguments occur. For $t>n-1$ all output arguments
+are strictly between $ta$ and $tb$. For $t=k\in\N$, the outputs
+on either bounding ray are exactly the powers $\lambda^k$ of
+input values $\lambda$ on that ray before dilation, repeated
+$D_k(\lambda)$ times when this number is positive.
+\end{corollary}
+\begin{proof}
+By rotating and if necessary conjugating, it suffices to consider
+the lower ray with $a=0$. Keep the inputs on that ray fixed and
+vary every other input in the open sector $(0,\pi/t)$.
+The output parameters lie in the closed upper half-plane. A
+cluster at a positive real parameter $\mu$ persists, with at
+least the same multiplicity, throughout these variations.
+Indeed, its local sum counted with multiplicities is holomorphic
+by a contour integral about the cluster, has nonnegative imaginary
+part and is real at the initial point. Thus the sum is constant
+locally. All the individual parameters in the cluster must then be
+real, so their elementary symmetric functions are holomorphic and
+real-valued and therefore constant. Vanishing of the corresponding
+polynomial derivatives at $\mu$ extends to the whole connected
+domain by analytic continuation.
+
+In particular $\mu$ persists when the free coordinates are assigned
+arbitrary positive real values by continuity. Take those values
+pairwise distinct, different from all fixed values and, for integer
+$t=k$, different from $\mu^{1/k}$. A multiple root there must be
+one of the stated powers by Proposition~\ref{prop:mult}. A simple
+root has zero derivative for every free coordinate, so
+Theorem~\ref{th:der} gives the same conclusion. This also bounds
+the multiplicity from above and excludes such roots when $t>n-1$.
+For the converse at integers, the prescribed multiplicities hold
+for all real positive choices of the free coordinates, so the
+polynomial identities expressing them hold for complex choices too.
+\end{proof}
+
+\begin{corollary}[Full aperture]
+Assume $t\in\mset_n$. At the limiting width $b-a=\pi/t$ the
+closed sector assertion of Theorem~\ref{th:sector} still holds,
+using polynomial evaluation when $t=1$. If $t>n-1$ and both
+extreme arguments occur, all output arguments are strictly
+interior even at this width.
+\end{corollary}
+\begin{proof}
+The closed inclusion follows by continuity. For $t=1$ it is
+immediate, and otherwise the input width is still below $\pi$.
+For strictness rotate to $a=0$ and put $h=\pi/t$.
+Every non-inherited derivative root of
+$p(z)=\prod_i(1+\lambda_i z)$ is strictly inside the angular
+sector $[\pi-h,\pi]$ of its roots, because it is a convex
+combination of all roots with strictly positive weights
+proportional to the squared inverse distances from it.
+There is at least one such derivative root since the input
+has at least two distinct values. Thus the factor parameters of
+$p'/n$ lie in $\sect_h$ and at least one is in its interior.
+The lower-degree exponent $t-1$ satisfies $t-1>(n-1)-1$
+and $(t-1)h<\pi$. Use the actual minimum and maximum arguments
+of the derivative parameters as the lower-degree input interval.
+If they differ, Corollary~\ref{cor:equality} places the roots of
+the corresponding $Q$ from Section~\ref{sec:noninteger} strictly
+between arguments $\pi-(t-1)h$ and $\pi$. If they agree, that
+common argument is interior, so rotation of the positive-real
+case gives the same conclusion, including in degree one.
+In particular
+their arguments are all strictly above $h$.
+
+Consequently the half-plane in the proof of \eqref{eq:V}
+can still be chosen with its upper boundary strictly above $h$,
+taking $j=l=0$. If $F_{n,t}(1;\lambda)=0$, the argument excluding
+the first zero in Section~\ref{sec:noninteger} restores a zero at a strictly smaller
+width, a contradiction. That argument only needs \eqref{eq:V}
+at the given tuple. Positive common scaling rules out all positive
+real zeros, and conjugation followed by rotation by $h$ rules
+out all negative real zeros. This proves strictness.
+\end{proof}
+
+\begin{proposition}[Integral equality at the full aperture]
+Suppose both extreme input arguments occur.
+For $t=k\in\N$ the multiplicity statement of
+Corollary~\ref{cor:equality} holds also when $k(b-a)=\pi$.
+\end{proposition}
+\begin{proof}
+By direct evaluation this holds for $k=1$.
+Now let $k\ge2$, take $a=0$, $b=\pi/k$, and write
+$Q=F_{n,k-1}(z;\lambda)$. The roots of $Q$ are in the closed
+upper half-plane by the sector theorem. At least one is strictly
+above the real line, since the sum of the corresponding factor
+parameters is $n\alpha_1^{k-1}$ with positive imaginary part.
+For $\mu>0$ a zero at $-1/\mu$ of $F_{n,k}$ means
+\[
+                    \Pol_n Q(-\lambda_1/\mu,\ldots,
+                                      -\lambda_n/\mu)=0.
+\]
+Lemma~\ref{lem:boundary} forces a positive real input value $\lambda$
+and a positive real factor parameter $\nu$ of $Q$ with
+$\lambda\nu=\mu$ and multiplicities adding to more than $n$.
+By Corollary~\ref{cor:equality} for exponent $k-1$,
+$\nu=\xi^{k-1}$ for a positive input value $\xi$,
+with multiplicity $n-(k-1)(n-m_\xi)$. The multiplicity sum
+forces $\xi=\lambda$, since otherwise
+$m_\lambda\le n-m_\xi$. The exact multiplicity $D_k(\lambda)$
+and the converse follow from the product multiplicity identity
+\cite[Proposition~3.1]{Fu}, valid also for complex inputs.
+Conjugating and rotating deals with the other ray.
+\end{proof}
+
+\section{Several independently powered inputs}
+
+Let $t_1,\ldots,t_s>0$. For inputs of equal degree $n$ consider
+\[
+        \sum_{k=0}^n\binom nk z^k
+                    \prod_{j=1}^s\alpha_k(\lambda^{(j)})^{t_j}.
+\]
+This polynomial has only negative zeros on all positive inputs
+precisely when each $t_j$ belongs to $\N\cup[n-2,\infty)$, by
+Schur--Szeg\H{o} composition and by setting all other input lists
+equal to ones. In this range the output is nondecreasing in each
+input precisely when every $t_j\in\mset_n$. In fact, in this latter
+range, input argument intervals $[a_j,b_j]$ with
+$\sum_jt_j(b_j-a_j)<\pi$ give the output interval
+$[\sum_jt_j a_j,\sum_jt_j b_j]$. This follows by applying
+Theorem~\ref{th:sector} and composing. For monotonicity, vary a
+single input into the upper half-plane near its positive ray as
+in the proof of Theorem~\ref{th:sector}. For generic real positive
+inputs the output is simple, by the integer multiplicity rule,
+Theorem~\ref{th:main} and the binary composition
+rule. One may keep all other input coordinates distinct and then
+pass to arbitrary limits.
+
+\begin{theorem}[Coordinate-dependent angular weights]\label{th:weights}
+Let $0<r_{ji}\le1$ be arbitrary, set $R_j=\max_i r_{ji}$, and
+let $t_j>0$. The function
+\[
+     \sum_{k=0}^n \binom nk x^{n-k}
+          \prod_{j=1}^s
+          \alpha_k\!\left(w_{j1}^{r_{j1}},\ldots,
+                              w_{jn}^{r_{jn}}\right)^{t_j}
+\]
+is jointly stable on upper half-planes if and only if
+\[
+              t_j\in\mset_n\ \text{for every }j,\qquad
+                         \sum_{j=1}^s t_j R_j\le1 .
+\]
+Each input power uses the principal logarithm.
+\end{theorem}
+\begin{proof}
+The sector estimate proves sufficiency, since every input angle
+in block $j$ is strictly between zero and $\pi R_j$.
+For necessity take the other blocks to equal positive real inputs
+by a boundary limit and use the coordinate monotonicity test of
+Section~\ref{sec:order}. The powers on the positive ray are increasing
+bijections, so all the $t_j$ must be admissible for monotonicity.
+
+Suppose $S=\sum_jt_jR_j>1$. Choose $0<\theta<\pi$ with
+$\pi<S\theta<2\pi$. In each block choose one coordinate achieving
+$R_j$ and take its argument variable $w_{ji}=M e^{\mathrm i\theta}$,
+setting all other variables of that block to $\mathrm i$.
+Then $\alpha_1$ in block $j$ is asymptotic to
+$n^{-1}M^{R_j}e^{\mathrm i R_j\theta}$ and all the $\alpha_k$
+there for $k\ge2$ are $O(M^{R_j})$. Substitute $x=M^S X$ and
+divide the polynomial by $M^{nS}$. It tends to
+\[
+        X^{n-1}\bigl(X+n^{\,1-\sum_jt_j}e^{\mathrm i S\theta}\bigr).
+\]
+The nonzero root lies in the upper half-plane, contradicting
+stability by continuity of the roots.
+\end{proof}
+
+Finally, allowing a separate exponent $t_k$ on each normalized
+coefficient of a single input cannot generally enlarge the class.
+If $\sum_k\binom nk \alpha_k^{t_k} z^k$ has only negative zeros
+on every positive input, take $\lambda_i=c$ for all $i$.
+Newton's inequalities require log concavity of the sequence
+$c^{k t_k}$ for both $c>1$ and $0<c<1$. Hence the numbers $k t_k$
+form an arithmetic progression starting at zero. All the $t_k$
+for $k\ge1$ are equal.
+
+
+\section{Small powers and the semigroup criterion}
+
+We record a consequence of earlier results for comparison with the
+universal threshold. For a positive list the condition on logarithms
+below follows from Wei's generator theorem
+\cite[Theorem~1.1]{Wei}. Indeed, exponents tending to zero yield
+the full semigroup by iterating integer powers and taking limits.
+The diagonal operator on $z^k$ with eigenvalue $\log\alpha_k$ then
+has order at most two and nonpositive principal coefficient.
+Since $\alpha_0=1$, it has the form $az\partial_z-
+(c/2)z^2\partial_z^2$ with $c\ge0$. The shifted cubic tests in
+Koide's proof of \cite[Theorem~8.1]{Ko} also apply to every
+available block of length four in fixed degree, with the same
+support obstruction at a vanishing endpoint. His final theorem
+concerns a different, discrete multiplier problem.
+We give a self-contained argument using only the first two moments.
+
+The free multiplicative Hermite polynomials of
+\cite[\S5.1.1, Theorem~5.3]{JKM}, including their zero-variance
+limit, form up to scaling the full-rank family admitting arbitrarily
+small positive powers on this cone. Indeed the exponent
+$ak-c\binom k2$ differs from $ck(n-k)/2$ only by a linear term.
+
+\begin{proposition}
+Let $r$ be the number of positive coordinates of $\lambda$.
+The following are equivalent.
+\begin{enumerate}
+\item $F_t$ has only negative finite zeros along a sequence
+$t\downarrow0$ of positive exponents.
+\item The same holds for all $t>0$.
+\item Either $r\le1$, or $r=n$ and there exist $a\in\R$, $c\ge0$
+such that
+\[
+                  \log\alpha_k=ak-c\binom k2
+                     \qquad(0\le k\le n).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose the first condition holds and $r\ge2$. For an admissible
+$t$ write $F_t(z)=\prod_i(1+\mu_i z)$ including any $\mu_i=0$.
+The mean and variance of these $n$ real coordinates are
+$\alpha_1^t$ and $(n-1)(\alpha_1^{2t}-\alpha_2^t)$.
+Thus $\mu_i=1+O(\sqrt t)$, forcing $r=n$. Put
+$\delta_i=\mu_i-1$. For fixed $k$ one has
+\[
+    \alpha_k^t=\sum_{j=0}^k\binom kj
+                         \frac{e_j(\delta)}{\binom nj}
+      =1+k(\alpha_1^t-1)
+         +\binom k2(\alpha_2^t-2\alpha_1^t+1)+O(t^{3/2}).
+\]
+Subtract one and divide by $t$ to obtain the third condition,
+where $c=2\log\alpha_1-\log\alpha_2\ge0$.
+
+Conversely, $r\le1$ is immediate. The linear term in the logarithm
+merely scales $z$. For the quadratic term let $N$ be large and
+take $N$ compositions under $\odot_n$ of the polynomial
+\[
+    (1+z)^{n-2}\left((1+z)^2-
+                       \frac{tc}N\binom n2 z^2\right).
+\]
+It has negative roots and its normalized coefficients are
+$1-(tc/N)\binom k2$. Apply Lemma~\ref{lem:strict} and take
+$N\to\infty$ to obtain the second condition. The remaining
+implication is immediate.
+\end{proof}
+
+
+\section{The formal proof of the critical exponent}\label{sec:formal}
+
+The accompanying Lean theorem \texttt{FreePower.critical\_exponent}
+is stated directly for the two sums of
+Corollary~\ref{cor:multiplier}. Its universal quantifier ranges
+over nonnegative coefficients including zeros at either end.
+The necessity direction uses the same test input and a separate
+proof of the exact real-zero count by finite differences and
+Rolle's theorem. We outline the alternative sufficiency argument
+to clarify its dependencies.
+
+First suppose the input has distinct, strictly positive parameters.
+In the proof of Lemma~\ref{lem:strict} one can also use the
+closed upper half-plane when all zeros lie strictly below the axis.
+For the one-step split, place a horizontal line strictly below
+both arguments and above the finitely many roots and apply the
+open version. At the first split of $p$, taking just the new
+argument $v$ in the open upper half-plane excludes boundary zeros
+of $A+vB$ as well, since $p,p'$ have no common zero.
+Thus composition with $Q$ makes $R+vS$ zero-free on the closed
+upper half-plane, ruling out cancellations. Simplicity of $S$
+follows by induction at exponent $t$ on the derivative input,
+which is simple by Rolle's theorem. The power $t-1$ is used for
+$Q$ as before. The base case in degree one covers all exponents
+needed in the induction.
+
+For compactness use the path
+$\lambda_i(s)=1-s+s\lambda_i$, $0\le s\le1$, with
+$F,S,R$ formed along it. Write $J=S_z$. Then
+\[
+       F_z=n S,\qquad sF_s=ntz(S-R).
+\]
+At a zero of $S$ with $s>0$, relation~\eqref{eq:residue} gives
+$F_s J<0$. The critical points stay in a compact set because
+all are negative and their sum is bounded by the ratio of the
+top two coefficients. At $s=0$ the critical values vanish.
+
+To see that $FJ<0$ on the critical locus with $s>0$, suppose that
+$J>0$ and $F\ge0$ there at some point $(s,x)$.
+In a small rectangle about it $J>0$ and $F_s<0$. Take
+$a<x<b$ in that rectangle with $S(s,a)<0<S(s,b)$.
+At a slightly earlier time $u>0$ the same inequalities hold,
+so $S(u,y)=0$ for some $a<y<b$. It follows that
+\[
+                F(u,y)>F(s,y)\ge F(s,x).
+\]
+Now maximize $F$ over $S=0$, $J\ge0$ on the compact parameter
+range. The maximum is positive by the preceding improvement,
+hence occurs at $s>0$ with $J>0$ and can itself be improved.
+This proves the claim for minima. Negating the functions proves
+it for maxima. The last step in the formal argument uses the
+partial fractions of $F/S$. Its polynomial part is $z$ plus a
+real constant and all residues are negative, so its imaginary
+part is strictly positive in the upper half-plane.
+
+Finally, to pass to the closed cone one may insert a single
+factor $u+vz$, $u,v\ge0$, as the limit of
+$(u+s)+(v+s^2)z$. For small $s>0$ its root avoids the finitely
+many existing zeros. Induction for closed predicates on coefficient
+lists gives the general case. A useful estimate valid for every
+real-rooted $P$ of degree at most $n$, $x\in\R$ and $z\in\HH$, is
+\[
+     |P(x)|\le\left(1+\frac{|x-z|}{\im z}\right)^n |P(z)|.
+\]
+Apply the triangle inequality to each real linear factor.
+The estimate proves closedness without a degree condition on
+the limit.
+
+\paragraph{Verification and status.}
+The formalization proves the universal exponent set, including
+the necessity test, and strictness for positive simple inputs above
+the threshold. The stronger simplicity statement at repeated inputs,
+the sector result and the refinements are written proofs.
+This AI-assisted research draft has not undergone external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{CT} M. G. Crandall and L. Tartar,
+\href{https://doi.org/10.1090/S0002-9939-1980-0553381-X}{Some relations between
+nonexpansive and order preserving mappings},
+\emph{Proc. Amer. Math. Soc.} \textbf{78} (1980), 385--390.
+\bibitem{AFPU} O. Arizmendi, K. Fujie, D. Perales and Y. Ueda,
+\emph{$S$-transform in finite free probability}, \arxiv{2408.09337}.
+\bibitem{Er1} L. Eriksson, \emph{Unitary and multiplicative finite free
+information theory}, \href{https://airr.science/papers/ARR-2026-58BTC6TXED819AXF/}
+{ARR-2026-58BTC6TXED819AXF}, version 1, 2 December 2026.
+\bibitem{Er2} L. Eriksson, \emph{Exact Gauss--Pearson spectral decomposition
+of finite free convolutions}, \href{https://airr.science/papers/ARR-2026-13A2CEA6DA8C7R6J/}
+{ARR-2026-13A2CEA6DA8C7R6J}, version 1, 9 December 2026.
+\bibitem{MSS} A. W. Marcus, D. A. Spielman and N. Srivastava,
+\href{https://doi.org/10.1007/s00440-021-01105-w}{Finite free
+convolutions of polynomials}, \emph{Probab. Theory Related Fields}
+(2022). \arxiv{1504.00350}.
+\bibitem{KS} V. Kostov and B. Shapiro,
+\href{https://doi.org/10.1016/j.crma.2006.06.007}{On the Schur--Szeg\H{o}
+composition of polynomials}, \emph{C. R. Math. Acad. Sci. Paris}
+\textbf{343} (2006), 81--86. \arxiv{math/0605377}.
+\bibitem{Fu} K. Fujie, \emph{Regularity and convergence properties
+of finite free convolutions}, \arxiv{2505.15575}.
+\bibitem{SL} A. Sidi and D. S. Lubinsky,
+\href{https://doi.org/10.1137/0720028}{On the zeros of some polynomials
+that arise in numerical quadrature and convergence acceleration},
+\emph{SIAM J. Numer. Anal.} \textbf{20} (1983), 400--405.
+\bibitem{KM} Z. Kabluchko and A. Marynych,
+\emph{Real-rootedness of $\sum_{k=0}^n\binom nk^\gamma z^k$ and
+$\sum_{k=0}^\infty z^k/(k!)^\gamma$}, \arxiv{2611.40129}.
+\bibitem{JKM} J. Jalowy, Z. Kabluchko and A. Marynych,
+\emph{Zeros and exponential profiles of polynomials II: Examples},
+\href{https://doi.org/10.1007/s00365-026-09775-2}
+{Constr. Approx.} (2026). \arxiv{2509.11248}.
+\bibitem{S1} S. Schubr,
+\emph{The exponent threshold $n-2$ for a family of real-rooted
+polynomials}, Luminary Research Archive, LO-2026-0751,
+25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25625543}
+{doi:10.5281/zenodo.25625543}.
+\bibitem{S2} S. Schubr,
+\emph{Real zeros of alternating binomial sums with real powers},
+Luminary Research Archive, LO-2026-0758, edition 3,
+26 December 2026.
+\href{https://doi.org/10.5281/zenodo.25661935}
+{doi:10.5281/zenodo.25661935}.
+\bibitem{Wei} D. Wei, \emph{Generators of stability-preserving
+semigroups, spectral gaps, and classical ground-state computation},
+\arxiv{2609.26802}.
+\bibitem{Ko} A. Koide, \emph{Discrete multiplier sequences:
+infinite support and low finite rank},
+\href{https://doi.org/10.6084/m9.figshare.34981318.v1}
+{Figshare, version 1}, 11 November 2026.
+\bibitem{Wa} D. G. Wagner, \emph{Weighted enumeration of spanning
+subgraphs with degree constraints}, \arxiv{0803.1659}.
+\end{thebibliography}
+\end{document}
+
